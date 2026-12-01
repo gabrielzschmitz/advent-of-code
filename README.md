@@ -4,6 +4,15 @@ Welcome to my Advent of Code repository! This is where I document my journey
 through the Advent of Code challenges, year by year. Each directory corresponds
 to a specific year, containing the solutions to each day's puzzles.
 
+## Development environment
+
+`shell.nix` provides `g++`, `rustc`, libcurl headers, and `pkg-config`. Enter it
+before using `aoc.sh`:
+
+```shell
+nix-shell
+```
+
 ## Using `aoc.sh`
 
 The `aoc.sh` script is a unified interface to compile and run Advent of Code
@@ -31,8 +40,20 @@ solutions, run benchmarks, and interact with the Advent of Code website
 - `[run]`: Optional flag to run the compiled solution immediately after building
 
 Example:
+
 ```shell
 ./aoc.sh build 2024 01 1 input run
+```
+
+The build tool reads `rust_years` in `build/build.cpp`. Listed years use Rust
+sources (`part<N>.rs`) compiled with `rustc --edition 2021`. All other years
+use C++ sources (`part<N>.cpp`). Add a year to that array to switch it. The
+command format and output binary location stay the same.
+
+Rust example:
+
+```shell
+./aoc.sh build 2026 01 1 test run
 ```
 
 #### Run Benchmarks
@@ -44,6 +65,7 @@ Example:
 - `[runs]`: Number of benchmark runs to perform
 
 Example:
+
 ```shell
 ./aoc.sh benchmark 2024 01 2 test 500
 ```
@@ -62,6 +84,7 @@ Example:
   - `submit`: Submit the current answer
 
 Example:
+
 ```shell
 ./aoc.sh aoc submit 2024 01 2 input run
 ```
@@ -112,6 +135,13 @@ prompts.
 This directory contains my solutions for the 2025 Advent of Code. Each day's
 directory has the input files, C++ code for both parts of the puzzles, and the
 prompts.
+
+## 2026
+
+This directory holds the 2026 Advent of Code solutions in Rust. `day01` is a
+sample scaffold with `part1.rs`, `part2.rs`, sample input, test data, and a
+placeholder prompt. Replace the placeholder with the real puzzle prompt and
+code as the solutions are written.
 
 ## License
 

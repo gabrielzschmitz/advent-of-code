@@ -1,11 +1,12 @@
 /**
  * @brief A build tool for the Advent of Code challenge.
  *
- * This utility program is designed to build and optionally run a C++ source
- * file specific to the Advent of Code challenge. It compiles the source file
+ * This utility program is designed to build and optionally run a solution
+ * specific to the Advent of Code challenge. It compiles the source file
  * located in a directory structure based on the provided year, day, and part.
- * The program also optionally executes the resulting binary with a specified
- * input or test file if the appropriate flag is set.
+ * Years listed in `rust_years` use Rust; all others use C++. The program also
+ * optionally executes the resulting binary with a specified input or test file
+ * if the appropriate flag is set.
  *
  * @details
  * Usage: ./build <year> <day> <part> [<input|test>] [<run>]
@@ -18,8 +19,9 @@
  *   the executable will be executed with the specified input or test file.
  *
  * The program performs input validation, creates necessary directories,
- * compiles the source file using g++, and optionally runs the resulting
- * executable. To compile this build tool itself, use the following command:
+ * compiles the source file with g++ or rustc, and optionally runs the
+ * resulting executable. To compile this build tool itself, use the following
+ * command:
  *
  * g++ -std=c++11 -o build build.cpp
  *
@@ -37,6 +39,9 @@
 #include <stdlib.h>
 #include <string>
 #include <sys/stat.h>
+
+// Years whose parts are written in Rust. Add a 4-digit year to switch it.
+const std::string rust_years[] = {"2026"};
 
 bool createDirectory(const std::string &path) {
   struct stat info;
@@ -127,9 +132,14 @@ int main(int argc, char *argv[]) {
     return 1;
   }
 
+  const std::string *rust_years_end =
+      rust_years + sizeof(rust_years) / sizeof(rust_years[0]);
+  bool use_rust = std::find(rust_years, rust_years_end, year) != rust_years_end;
+
   std::string day_dir = year + "/day" + day;
   std::string build_dir = day_dir + "/build";
-  std::string source_file = day_dir + "/part" + part + ".cpp";
+  std::string source_file =
+      day_dir + "/part" + part + (use_rust ? ".rs" : ".cpp");
   std::string output_file = build_dir + "/part" + part;
 
   if (!createDirectory(build_dir)) {
@@ -143,7 +153,8 @@ int main(int argc, char *argv[]) {
   }
 
   std::string compile_command =
-      "g++ " + source_file + " -lcrypto -o " + output_file;
+      use_rust ? "rustc --edition 2021 " + source_file + " -o " + output_file
+               : "g++ " + source_file + " -lcrypto -o " + output_file;
   if (system(compile_command.c_str()) != 0) {
     std::cerr << "Build failed." << std::endl;
     return 1;
