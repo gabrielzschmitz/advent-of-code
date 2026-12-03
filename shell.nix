@@ -9,5 +9,6 @@ pkgs.mkShell {
     cargo
     curl.dev
     pkg-config
+    html2text
   ];
 }
