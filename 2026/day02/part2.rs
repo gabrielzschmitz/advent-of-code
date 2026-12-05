@@ -1,61 +1,59 @@
 //! @file part2.rs
-//! @brief Finding the Three Least Common Container IDs
+//! @brief Maximizing the Robot's Total Travel Distance
 //!
-//! This program analyzes a list of container IDs to identify the three IDs that
-//! appear least frequently. Each ID represents a type of supply stored in the
-//! containers scattered throughout the old rail network.
+//! This program rearranges a sequence of colored waypoint instructions to
+//! maximize the total distance traveled by a robot moving along a repeating
+//! pattern of colored waypoints.
 //!
-//! The input consists of a list of integer IDs, with each line representing one
-//! occurrence of an ID. Some IDs may appear multiple times.
+//! The waypoints repeat in the following order: red (`r`), orange (`o`),
+//! yellow (`y`), green (`g`), blue (`b`), and violet (`v`). The robot starts
+//! at a red waypoint, and each instruction moves it forward to the next
+//! waypoint matching the indicated color.
 //!
-//! The program processes the list, counts the frequency of every distinct ID,
-//! and identifies the three least common IDs. It then multiplies these three
-//! IDs together to determine the final result.
+//! Unlike Part One, the instructions may be rearranged, but their quantities
+//! must remain unchanged. At each step, the robot should use the remaining
+//! instruction that produces the greatest possible movement from its current
+//! position. This means selecting the color whose next matching waypoint is
+//! farthest ahead, then removing that instruction from the available options.
+//!
+//! The program repeatedly selects the best available instruction, calculates
+//! the resulting movement distance, updates the robot's position, and
+//! accumulates the distances until every instruction has been used.
 //!
 //! Example Input:
-//! 57
-//! 57
-//! 55
-//! 57
-//! 76
-//! 78
-//! 57
-//! 45
-//! 43
-//! 78
-//! 43
-//! 76
-//! 43
-//! 78
-//! 57
-//! 45
-//! 57
-//! 76
-//! 43
-//! 43
-//! 76
+//! rybryb
 //!
 //! Example Results:
-//! 45 appears 2 times.
-//! 78 appears 3 times.
-//! 55 appears 1 time.
+//! The instructions can be rearranged into:
+//! rrbbyy
 //!
-//! The three least common IDs are:
-//! 45, 78, and 55.
+//! r: travels 6 waypoints.
+//! r: travels 6 waypoints.
+//! b: travels 4 waypoints.
+//! b: travels 6 waypoints.
+//! y: travels 4 waypoints.
+//! y: travels 6 waypoints.
+//!
+//! Total distance traveled: 32.
+//!
+//! Additional Examples:
+//! vrvbvg: 33 (rearranged into rvvvbg)
+//! groovyyoyo: 55
+//! roygbvroygbvroygbv: 103
 //!
 //! Example Output:
-//! 193050
+//! 32
 //!
-//! The program outputs the product of the three least frequently occurring
-//! IDs in the input list.
+//! The program outputs the maximum total distance the robot can travel after
+//! rearranging the original instructions according to the Elves' strategy.
 //!
-//! Puzzle Answer: [Product of the Three Least Common IDs]
+//! Puzzle Answer: [Maximum Total Travel Distance]
 //!
 //! Build and run with:
-//!   ./aoc.sh build 2026 01 2 test run
+//!   ./aoc.sh build 2026 02 2 test run
 //!
 //! @author [gabrielzschmitz]
-//! @date [03/12/2026]
+//! @date [04/12/2026]
 
 use std::env;
 use std::fs;

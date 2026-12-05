@@ -1,61 +1,54 @@
 //! @file part1.rs
-//! @brief Finding the Three Most Common Container IDs
+//! @brief Calculating the Robot's Total Travel Distance
 //!
-//! This program analyzes a list of container IDs to identify the three IDs that
-//! appear most frequently. Each ID represents a type of supply stored in the
-//! containers scattered throughout the old rail network.
+//! This program simulates a robot following a sequence of colored waypoints
+//! arranged in a repeating pattern. The robot starts at a red waypoint and
+//! follows a program that specifies the color of each next waypoint it must
+//! reach.
 //!
-//! The input consists of a list of integer IDs, with each line representing one
-//! occurrence of an ID. Some IDs may appear multiple times.
+//! The waypoints repeat in the following order:
+//! red (`r`), orange (`o`), yellow (`y`), green (`g`), blue (`b`), and violet
+//! (`v`). For each instruction, the robot moves forward to the very next
+//! waypoint matching the indicated color.
 //!
-//! The program processes the list, counts the frequency of every distinct ID,
-//! and identifies the three most common IDs. It then multiplies these three
-//! IDs together to determine the final result.
+//! The distance traveled depends on the robot's current position and the
+//! position of the next waypoint with the requested color. After reaching that
+//! waypoint, the robot proceeds to the next instruction in the program.
+//!
+//! The program processes every instruction, calculates the distance traveled
+//! for each movement, and accumulates these distances to determine the robot's
+//! total travel distance.
 //!
 //! Example Input:
-//! 57
-//! 57
-//! 55
-//! 57
-//! 76
-//! 78
-//! 57
-//! 45
-//! 43
-//! 78
-//! 43
-//! 76
-//! 43
-//! 78
-//! 57
-//! 45
-//! 57
-//! 76
-//! 43
-//! 43
-//! 76
+//! obbvb
 //!
 //! Example Results:
-//! 76 appears 4 times.
-//! 57 appears 6 times.
-//! 43 appears 5 times.
+//! o: travels 1 waypoint.
+//! b: travels 3 waypoints.
+//! b: travels 6 waypoints.
+//! v: travels 1 waypoint.
+//! b: travels 5 waypoints.
 //!
-//! The three most common IDs are:
-//! 76, 57, and 43.
+//! Total distance traveled: 16.
+//!
+//! Additional Examples:
+//! roygbv: 11
+//! vbgyor: 30
+//! vvvvvv: 35
 //!
 //! Example Output:
-//! 186276
+//! 16
 //!
-//! The program outputs the product of the three most frequently occurring IDs
-//! in the input list.
+//! The program outputs the total distance traveled by the robot after
+//! executing its entire sequence of waypoint instructions.
 //!
-//! Puzzle Answer: [Product of the Three Most Common IDs]
+//! Puzzle Answer: [Total Travel Distance]
 //!
 //! Build and run with:
-//!   ./aoc.sh build 2026 01 1 test run
+//!   ./aoc.sh build 2026 02 1 test run
 //!
 //! @author [gabrielzschmitz]
-//! @date [03/12/2026]
+//! @date [04/12/2026]
 
 use std::env;
 use std::fs;
