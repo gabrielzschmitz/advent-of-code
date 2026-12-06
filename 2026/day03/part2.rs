@@ -1,0 +1,163 @@
+//! @file part2.rs
+//! @brief Finding the Three Least Common Container IDs
+//!
+//! This program analyzes a list of container IDs to identify the three IDs that
+//! appear least frequently. Each ID represents a type of supply stored in the
+//! containers scattered throughout the old rail network.
+//!
+//! The input consists of a list of integer IDs, with each line representing one
+//! occurrence of an ID. Some IDs may appear multiple times.
+//!
+//! The program processes the list, counts the frequency of every distinct ID,
+//! and identifies the three least common IDs. It then multiplies these three
+//! IDs together to determine the final result.
+//!
+//! Example Input:
+//! 57
+//! 57
+//! 55
+//! 57
+//! 76
+//! 78
+//! 57
+//! 45
+//! 43
+//! 78
+//! 43
+//! 76
+//! 43
+//! 78
+//! 57
+//! 45
+//! 57
+//! 76
+//! 43
+//! 43
+//! 76
+//!
+//! Example Results:
+//! 45 appears 2 times.
+//! 78 appears 3 times.
+//! 55 appears 1 time.
+//!
+//! The three least common IDs are:
+//! 45, 78, and 55.
+//!
+//! Example Output:
+//! 193050
+//!
+//! The program outputs the product of the three least frequently occurring
+//! IDs in the input list.
+//!
+//! Puzzle Answer: [Product of the Three Least Common IDs]
+//!
+//! Build and run with:
+//!   ./aoc.sh build 2026 01 2 test run
+//!
+//! @author [gabrielzschmitz]
+//! @date [03/12/2026]
+
+use std::collections::HashSet;
+use std::env;
+use std::fs;
+use std::path::Path;
+use std::process;
+
+fn map_to_bool(c: char) -> bool {
+    let mut b: bool = false;
+    match c {
+        '.' => b = false,
+        '#' => b = true,
+        _ => println!("ERROR"),
+    };
+    b
+}
+
+fn read_values(path: &str) -> Result<Vec<Vec<bool>>, String> {
+    let contents = fs::read_to_string(path)
+        .map_err(|error| format!("FILE {} UNAVAILABLE! {}", path, error))?;
+
+    Ok(contents
+        .lines()
+        .filter(|line| !line.trim().is_empty())
+        .map(|line| line.trim().chars().map(map_to_bool).collect::<Vec<bool>>())
+        .collect())
+}
+
+fn find_squares(map: &[Vec<bool>]) -> usize {
+    // Collect all true coordinates (x, y).
+    let points: Vec<(i32, i32)> = map
+        .iter()
+        .enumerate()
+        .flat_map(|(y, row)| {
+            row.iter()
+                .enumerate()
+                .filter_map(move |(x, &b)| b.then_some((x as i32, y as i32)))
+        })
+        .collect();
+
+    let point_set: HashSet<(i32, i32)> = points.iter().copied().collect();
+
+    let mut squares: HashSet<[(i32, i32); 4]> = HashSet::new();
+
+    for i in 0..points.len() {
+        for j in (i + 1)..points.len() {
+            let (ax, ay) = points[i];
+            let (bx, by) = points[j];
+
+            let dx = bx - ax;
+            let dy = by - ay;
+
+            // Both possible 90-degree rotations.
+            for (rx, ry) in [(-dy, dx), (dy, -dx)] {
+                let c = (ax + rx, ay + ry);
+                let d = (bx + rx, by + ry);
+
+                if point_set.contains(&c) && point_set.contains(&d) {
+                    let mut corners = [points[i], points[j], c, d];
+
+                    // Normalize to avoid counting the same square multiple times.
+                    corners.sort_unstable();
+
+                    squares.insert(corners);
+                }
+            }
+        }
+    }
+
+    squares.len()
+}
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+    let user_input = args.get(1).cloned().unwrap_or_else(|| "input".to_string());
+    let debug = Path::new(&user_input)
+        .file_name()
+        .and_then(|name| name.to_str())
+        == Some("test");
+
+    let map: Vec<Vec<bool>> = match read_values(&user_input) {
+        Ok(map) => map,
+        Err(error) => {
+            eprintln!("{}", error);
+            process::exit(1);
+        }
+    };
+
+    if debug {
+        for line in &map {
+            for pos in line {
+                if debug {
+                    match pos {
+                        false => print!("0"),
+                        true => print!("1"),
+                    }
+                }
+            }
+            println!("");
+        }
+    }
+
+    let total = find_squares(&map);
+    println!("ANSWER: {}", total);
+}
