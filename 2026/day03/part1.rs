@@ -1,61 +1,47 @@
 //! @file part1.rs
-//! @brief Finding the Three Most Common Container IDs
+//! @brief Counting Grid-Aligned Squares in the Forest
 //!
-//! This program analyzes a list of container IDs to identify the three IDs that
-//! appear most frequently. Each ID represents a type of supply stored in the
-//! containers scattered throughout the old rail network.
+//! This program analyzes a map of a forest to determine how many squares are
+//! formed by trees. The map is represented as a grid in which each position
+//! contains either a tree (`#`) or empty ground (`.`).
 //!
-//! The input consists of a list of integer IDs, with each line representing one
-//! occurrence of an ID. Some IDs may appear multiple times.
+//! A valid square is formed when trees occupy all four corners of a square
+//! whose sides are parallel to the grid's rows and columns. The trees inside
+//! the square do not affect whether it counts; only the four corner positions
+//! matter.
 //!
-//! The program processes the list, counts the frequency of every distinct ID,
-//! and identifies the three most common IDs. It then multiplies these three
-//! IDs together to determine the final result.
+//! The program examines possible groups of four tree positions, checking
+//! whether they form the corners of a grid-aligned square. Each valid square
+//! is counted exactly once, regardless of its size.
 //!
 //! Example Input:
-//! 57
-//! 57
-//! 55
-//! 57
-//! 76
-//! 78
-//! 57
-//! 45
-//! 43
-//! 78
-//! 43
-//! 76
-//! 43
-//! 78
-//! 57
-//! 45
-//! 57
-//! 76
-//! 43
-//! 43
-//! 76
+//! #.#.#
+//! .....
+//! #.#.#
+//! .....
+//! #.#.#
 //!
 //! Example Results:
-//! 76 appears 4 times.
-//! 57 appears 6 times.
-//! 43 appears 5 times.
+//! The map contains four small squares and one large square.
 //!
-//! The three most common IDs are:
-//! 76, 57, and 43.
+//! Total number of squares: 5.
+//!
+//! Additional Example:
+//! A completely filled 5x5 grid contains 30 squares.
 //!
 //! Example Output:
-//! 186276
+//! 5
 //!
-//! The program outputs the product of the three most frequently occurring IDs
-//! in the input list.
+//! The program outputs the total number of grid-aligned squares formed by
+//! trees in the forest map.
 //!
-//! Puzzle Answer: [Product of the Three Most Common IDs]
+//! Puzzle Answer: [Number of Grid-Aligned Squares]
 //!
 //! Build and run with:
-//!   ./aoc.sh build 2026 01 1 test run
+//!   ./aoc.sh build 2026 03 1 test run
 //!
 //! @author [gabrielzschmitz]
-//! @date [03/12/2026]
+//! @date [05/12/2026]
 
 use std::env;
 use std::fs;

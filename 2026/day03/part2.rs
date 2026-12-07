@@ -1,61 +1,48 @@
 //! @file part2.rs
-//! @brief Finding the Three Least Common Container IDs
+//! @brief Counting All Squares in the Forest
 //!
-//! This program analyzes a list of container IDs to identify the three IDs that
-//! appear least frequently. Each ID represents a type of supply stored in the
-//! containers scattered throughout the old rail network.
+//! This program analyzes a map of a forest to determine how many squares are
+//! formed by trees, including squares whose sides are not parallel to the
+//! grid's rows and columns. The map is represented as a grid in which each
+//! position contains either a tree (`#`) or empty ground (`.`).
 //!
-//! The input consists of a list of integer IDs, with each line representing one
-//! occurrence of an ID. Some IDs may appear multiple times.
+//! A valid square is formed when trees occupy all four corner positions of a
+//! square. Unlike Part One, the square may have any orientation, so its sides
+//! can be horizontal, vertical, or diagonal relative to the grid.
 //!
-//! The program processes the list, counts the frequency of every distinct ID,
-//! and identifies the three least common IDs. It then multiplies these three
-//! IDs together to determine the final result.
+//! The program examines possible groups of four tree positions and determines
+//! whether they form the corners of a square. It must account for both
+//! grid-aligned and rotated squares, counting every valid square exactly once
+//! regardless of its size or orientation.
 //!
 //! Example Input:
-//! 57
-//! 57
-//! 55
-//! 57
-//! 76
-//! 78
-//! 57
-//! 45
-//! 43
-//! 78
-//! 43
-//! 76
-//! 43
-//! 78
-//! 57
-//! 45
-//! 57
-//! 76
-//! 43
-//! 43
-//! 76
+//! #.#.#
+//! .....
+//! #.#.#
+//! .....
+//! #.#.#
 //!
 //! Example Results:
-//! 45 appears 2 times.
-//! 78 appears 3 times.
-//! 55 appears 1 time.
+//! The map contains four small squares and one large square.
 //!
-//! The three least common IDs are:
-//! 45, 78, and 55.
+//! Total number of squares: 5.
+//!
+//! Additional Example:
+//! A completely filled 7x7 grid contains 196 squares, including rotated ones.
 //!
 //! Example Output:
-//! 193050
+//! 5
 //!
-//! The program outputs the product of the three least frequently occurring
-//! IDs in the input list.
+//! The program outputs the total number of squares formed by trees in the
+//! forest map, including squares at every possible rotation.
 //!
-//! Puzzle Answer: [Product of the Three Least Common IDs]
+//! Puzzle Answer: [Number of Squares Including Rotated Squares]
 //!
 //! Build and run with:
-//!   ./aoc.sh build 2026 01 2 test run
+//!   ./aoc.sh build 2026 03 2 test run
 //!
 //! @author [gabrielzschmitz]
-//! @date [03/12/2026]
+//! @date [05/12/2026]
 
 use std::collections::HashSet;
 use std::env;
