@@ -45,3 +45,4 @@ part2
 # Keys
 *.session
 *.tmp
+/target/
