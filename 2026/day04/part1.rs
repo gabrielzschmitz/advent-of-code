@@ -1,61 +1,61 @@
 //! @file part1.rs
-//! @brief Finding the Three Most Common Container IDs
+//! @brief Finding the Minimum Instructions to Reprint Barcodes
 //!
-//! This program analyzes a list of container IDs to identify the three IDs that
-//! appear most frequently. Each ID represents a type of supply stored in the
-//! containers scattered throughout the old rail network.
+//! This program analyzes a list of damaged shipping container barcodes and
+//! determines the minimum number of printer instructions required to reproduce
+//! each one.
 //!
-//! The input consists of a list of integer IDs, with each line representing one
-//! occurrence of an ID. Some IDs may appear multiple times.
+//! Each barcode consists of an ordered sequence of six possible colors:
+//! red (`r`), orange (`o`), yellow (`y`), green (`g`), blue (`b`), and violet
+//! (`v`). Some positions may be unreadable and are represented by a question
+//! mark (`?`). These unknown positions can be replaced with any color.
 //!
-//! The program processes the list, counts the frequency of every distinct ID,
-//! and identifies the three most common IDs. It then multiplies these three
-//! IDs together to determine the final result.
+//! The barcode printer accepts a sequence of color instructions and repeatedly
+//! prints that sequence until the desired barcode length is reached. If the
+//! final repetition extends beyond the required length, the extra colors are
+//! simply cut off. The printer's memory is cleared after each barcode, so
+//! instructions cannot be reused between different barcodes.
+//!
+//! The goal is to find the shortest instruction sequence whose repeated output
+//! matches every known color in the barcode at its corresponding position.
+//! Unknown positions impose no restrictions on the instruction sequence.
+//! Each instruction costs one unit, so the minimum sequence length represents
+//! the printing cost for that barcode.
+//!
+//! The program calculates the minimum instruction count for every barcode and
+//! sums these values to determine the total cost of reprinting the entire list.
 //!
 //! Example Input:
-//! 57
-//! 57
-//! 55
-//! 57
-//! 76
-//! 78
-//! 57
-//! 45
-//! 43
-//! 78
-//! 43
-//! 76
-//! 43
-//! 78
-//! 57
-//! 45
-//! 57
-//! 76
-//! 43
-//! 43
-//! 76
+//! rgbrgbrgbr
+//! ?rv
+//! o??v???y
+//! ??bg?v??
+//! ??b?????
+//! ???
 //!
 //! Example Results:
-//! 76 appears 4 times.
-//! 57 appears 6 times.
-//! 43 appears 5 times.
+//! rgbrgbrgbr: 3 instructions (rgb)
+//! ?rv:        2 instructions (vr)
+//! o??v???y:   5 instructions (ovyvo)
+//! ??bg?v??:   4 instructions (bvbg)
+//! ??b?????:   1 instruction  (b)
+//! ???:        1 instruction  (r)
 //!
-//! The three most common IDs are:
-//! 76, 57, and 43.
+//! Total instructions required: 16.
 //!
 //! Example Output:
-//! 186276
+//! 16
 //!
-//! The program outputs the product of the three most frequently occurring IDs
-//! in the input list.
+//! The program outputs the sum of the minimum number of printer instructions
+//! required to reproduce every barcode in the input list.
 //!
-//! Puzzle Answer: [Product of the Three Most Common IDs]
+//! Puzzle Answer: [Total Minimum Number of Instructions]
 //!
 //! Build and run with:
-//!   ./aoc.sh build 2026 01 1 test run
+//!   ./aoc.sh build 2026 04 1 test run
 //!
 //! @author [gabrielzschmitz]
-//! @date [03/12/2026]
+//! @date [06/12/2026]
 
 use std::env;
 use std::fs;

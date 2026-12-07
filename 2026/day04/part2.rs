@@ -1,61 +1,68 @@
 //! @file part2.rs
-//! @brief Finding the Three Least Common Container IDs
+//! @brief Finding the Minimum Instructions for the Giant Barcode
 //!
-//! This program analyzes a list of container IDs to identify the three IDs that
-//! appear least frequently. Each ID represents a type of supply stored in the
-//! containers scattered throughout the old rail network.
+//! This program analyzes a document containing a single damaged barcode that
+//! has been split across multiple lines. It determines the minimum number of
+//! printer instructions required to reproduce the entire barcode.
 //!
-//! The input consists of a list of integer IDs, with each line representing one
-//! occurrence of an ID. Some IDs may appear multiple times.
+//! Each character represents one position in the barcode. The six possible
+//! colors are red (`r`), orange (`o`), yellow (`y`), green (`g`), blue (`b`),
+//! and violet (`v`). Unreadable positions are represented by a question mark
+//! (`?`) and can be replaced with any color.
 //!
-//! The program processes the list, counts the frequency of every distinct ID,
-//! and identifies the three least common IDs. It then multiplies these three
-//! IDs together to determine the final result.
+//! Unlike Part One, the input does not represent multiple independent
+//! barcodes. All lines belong to one continuous barcode, so every newline
+//! must be removed before processing. The resulting string represents the
+//! complete barcode that needs to be reprinted.
+//!
+//! The barcode printer accepts a sequence of color instructions and repeatedly
+//! prints that sequence until the required barcode length is reached. Any
+//! excess output from the final repetition is cut off automatically.
+//!
+//! The goal is to find the shortest instruction sequence whose repeated output
+//! matches every known color in the giant barcode at its corresponding
+//! position. Unknown positions impose no restrictions. Each instruction costs
+//! one unit, so the length of the shortest valid sequence is the minimum
+//! printing cost.
 //!
 //! Example Input:
-//! 57
-//! 57
-//! 55
-//! 57
-//! 76
-//! 78
-//! 57
-//! 45
-//! 43
-//! 78
-//! 43
-//! 76
-//! 43
-//! 78
-//! 57
-//! 45
-//! 57
-//! 76
-//! 43
-//! 43
-//! 76
+//! rro??
+//! ?g
+//! ?g???
+//! ??r?????
+//! ??g?
+//! ??
+//! yy?v?o
+//! ???v
+//! b?g??
+//! ?y??v?or
+//! ????r?o
+//! ??
+//! ?????
+//! ?r??v?r
+//!
+//! After Removing Newlines:
+//! rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r
 //!
 //! Example Results:
-//! 45 appears 2 times.
-//! 78 appears 3 times.
-//! 55 appears 1 time.
+//! Minimum instruction sequence: rrovbrgogryybvro
 //!
-//! The three least common IDs are:
-//! 45, 78, and 55.
+//! Total instructions required: 16.
 //!
 //! Example Output:
-//! 193050
+//! 16
 //!
-//! The program outputs the product of the three least frequently occurring
-//! IDs in the input list.
+//! The program outputs the minimum number of printer instructions required
+//! to reproduce the entire barcode after combining all input lines into one
+//! continuous sequence.
 //!
-//! Puzzle Answer: [Product of the Three Least Common IDs]
+//! Puzzle Answer: [Minimum Number of Instructions for the Giant Barcode]
 //!
 //! Build and run with:
-//!   ./aoc.sh build 2026 01 2 test run
+//!   ./aoc.sh build 2026 04 2 test run
 //!
 //! @author [gabrielzschmitz]
-//! @date [03/12/2026]
+//! @date [06/12/2026]
 
 use std::env;
 use std::fs;
