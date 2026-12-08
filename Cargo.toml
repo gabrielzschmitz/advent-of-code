@@ -36,13 +36,16 @@ path = "2026/day04/part1.rs"
 name = "2026-day04-part2"
 path = "2026/day04/part2.rs"
 
-#  [[bin]]
-#  name = "2026-day05-part1"
-#  path = "2026/day05/part1.rs"
+[[bin]]
+name = "2026-day05-part1"
+path = "2026/day05/part1.rs"
 
-#  [[bin]]
-#  name = "2026-day05-part2"
-#  path = "2026/day05/part2.rs"
+[[bin]]
+name = "2026-day05-part2"
+path = "2026/day05/part2.rs"
+
+[dependencies]
+regex = "1.13.2"
 
 #  [[bin]]
 #  name = "2026-day06-part1"
