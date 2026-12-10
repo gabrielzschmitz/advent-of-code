@@ -6,6 +6,7 @@ publish = false
 
 [dependencies]
 regex = "1.13.2"
+nalgebra = "0.33"
 
 [[bin]]
 name = "2026-day01-part1"
@@ -55,13 +56,13 @@ path = "2026/day06/part1.rs"
 name = "2026-day06-part2"
 path = "2026/day06/part2.rs"
 
-#  [[bin]]
-#  name = "2026-day07-part1"
-#  path = "2026/day07/part1.rs"
+[[bin]]
+name = "2026-day07-part1"
+path = "2026/day07/part1.rs"
 
-#  [[bin]]
-#  name = "2026-day07-part2"
-#  path = "2026/day07/part2.rs"
+[[bin]]
+name = "2026-day07-part2"
+path = "2026/day07/part2.rs"
 
 #  [[bin]]
 #  name = "2026-day08-part1"
