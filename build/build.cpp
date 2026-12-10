@@ -31,19 +31,20 @@
  * executable in `2023/day24/build/part1`, and runs it with `2023/day24/test` as
  * input.
  */
+#include <stdlib.h>
+#include <sys/stat.h>
+
 #include <algorithm>
 #include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <sstream>
-#include <stdlib.h>
 #include <string>
-#include <sys/stat.h>
 
 // Years whose parts are written in Rust. Add a 4-digit year to switch it.
 const std::string rust_years[] = {"2026"};
 
-bool createDirectory(const std::string &path) {
+bool createDirectory(const std::string& path) {
   struct stat info;
   if (stat(path.c_str(), &info) != 0) {
     if (mkdir(path.c_str(), 0755) != 0) {
@@ -57,7 +58,7 @@ bool createDirectory(const std::string &path) {
   return true;
 }
 
-int main(int argc, char *argv[]) {
+int main(int argc, char* argv[]) {
   if (argc < 4 || argc > 6) {
     std::cerr << "Usage: " << argv[0]
               << " <year> <day> <part> [<input|test>] [<run>]" << std::endl;
@@ -132,15 +133,18 @@ int main(int argc, char *argv[]) {
     return 1;
   }
 
-  const std::string *rust_years_end =
-      rust_years + sizeof(rust_years) / sizeof(rust_years[0]);
+  const std::string* rust_years_end =
+    rust_years + sizeof(rust_years) / sizeof(rust_years[0]);
   bool use_rust = std::find(rust_years, rust_years_end, year) != rust_years_end;
 
   std::string day_dir = year + "/day" + day;
   std::string build_dir = day_dir + "/build";
   std::string source_file =
-      day_dir + "/part" + part + (use_rust ? ".rs" : ".cpp");
-  std::string output_file = build_dir + "/part" + part;
+    day_dir + "/part" + part + (use_rust ? ".rs" : ".cpp");
+  std::string binary_name = year + "-day" + day + "-part" + part;
+
+  std::string output_file =
+    use_rust ? "target/release/" + binary_name : build_dir + "/part" + part;
 
   if (!createDirectory(build_dir)) {
     return 1;
@@ -153,8 +157,8 @@ int main(int argc, char *argv[]) {
   }
 
   std::string compile_command =
-      use_rust ? "rustc --edition 2021 " + source_file + " -o " + output_file
-               : "g++ " + source_file + " -lcrypto -o " + output_file;
+    use_rust ? "cargo build --release --bin " + binary_name
+             : "g++ " + source_file + " -lcrypto -o " + output_file;
   if (system(compile_command.c_str()) != 0) {
     std::cerr << "Build failed." << std::endl;
     return 1;
@@ -175,7 +179,7 @@ int main(int argc, char *argv[]) {
     }
 
     std::string run_command = output_file + " " + input_file;
-    FILE *pipe = popen(run_command.c_str(), "r");
+    FILE* pipe = popen(run_command.c_str(), "r");
     if (!pipe) {
       std::cerr << "Error running the application." << std::endl;
       return 1;
